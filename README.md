@@ -42,6 +42,12 @@ python client.py --resume --authorize-check
 
 The retry file contains no API key but is private; keep it and customer outputs out of version control. `--contract-id` reuses an existing approved contract; `--baseline-id` supplies its reviewed reference. Exit 0 returns the exact checked original; exit 2 stops for constraint/quote review; exit 5 stops for failed/unfinished evaluation. A timeout never authorizes writing. Delete local customer outputs according to your policy.
 
+## Reusable n8n sub-workflow for lead CSV preflight
+
+Validate every row against an approved contract and block duplicate lead IDs before a CRM write. Call this from a parent workflow to receive a verdict and failed record references. Only the continue outcome returns checked CSV for the destination.
+
+[Download the importable n8n JSON](https://raw.githubusercontent.com/founder-sweep/data-quality-gate-examples/main/worker-preflight/crm-csv-preflight-worker.n8n.json) · [Sub-workflow setup guide](worker-preflight/README.md)
+
 ## n8n setup
 
 Import an inactive workflow, then:
