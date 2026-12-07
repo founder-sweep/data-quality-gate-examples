@@ -1,6 +1,6 @@
 ---
 name: quality-preflight
-description: "Check every row of an original lead CSV or JSONL against approved rules before a CRM import. Return a decision and failing record references."
+description: "Put a documented stop/go decision before every n8n CRM import. Check every row of an original lead CSV or JSONL against approved rules before a CRM import. Return a decision and failing record references."
 ---
 
 # Data Quality Gate
@@ -38,3 +38,13 @@ Open https://mcp.contentsweep.ai/account/sign-in?product=data-quality-gate&sourc
 Configure Streamable HTTP MCP at https://mcp.contentsweep.ai/v1/quality/mcp/ with X-API-Key. Initialization and tools/list also require the key; anonymous 401 means authentication is required. There is no OAuth or machine-payment flow.
 
 Five trial checks once per verified organization. Thereafter $20 plus applicable tax buys 100 checks. A completed continue, warning or block costs one check; platform/incomplete/unsupported failures release it. No subscription or automatic replenishment. Credits are product-specific. Read quality_wallet and quality_billing_status; if funding is needed, hand the operator https://mcp.contentsweep.ai/quality/app?source=agent-skill&channel=skills&asset=contentsweep-quality&campaign=agent-growth-v1. Obtain approval for the displayed purchase; never enter card details or buy automatically.
+
+<!-- contentsweep-workflow-handoff:begin -->
+
+## Workflow handoff
+
+A blocked result with the offending record, plus a passing result with the checked-original SHA-256 verified before downstream delivery.
+
+[Example inputs, setup and recorded output](https://mcp.contentsweep.ai/quality/integrate#workflow-handoff).
+
+<!-- contentsweep-workflow-handoff:end -->
