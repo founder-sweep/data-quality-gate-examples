@@ -1,6 +1,6 @@
 ---
 name: quality-preflight
-description: "Check every row of a lead CSV before a CRM or database write. Use only when this workflow fits the user's request; review unsupported inputs before proceeding."
+description: "Check every row of an original lead CSV or JSONL against approved rules before a CRM import. Return a decision and failing record references."
 ---
 
 # Data Quality Gate

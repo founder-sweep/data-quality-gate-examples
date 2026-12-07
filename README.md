@@ -1,13 +1,15 @@
 # Check lead CSV files before your agent writes to a CRM
 
 <!-- contentsweep-proven-capability:begin -->
-**Fully capable of checking every record in supported flat files against approved rules before a CRM or database write.**
+> Check this lead file before anything gets written to the CRM.
 
-Proven whole-file preflight for CRM imports, with continue, block and warning decisions. Repeatable demo catches a duplicate at row 12,002.
+Check every row of an original lead CSV or JSONL against approved rules before a CRM import. Return a decision and failing record references.
 
-The repeatable demo shows all three decisions, catches the duplicate at record 12,002, preserves the original bytes, and verifies retry accounting.
+Original flat CSV/JSONL, approved rules, 10 MiB, 50,000 records, 100 fields. No mapping or repair; preserve original bytes. Five trials per verified organization; $20 plus applicable tax/100 checks, with no subscription.
 
-[Inspect the result and repeat the demo](https://mcp.contentsweep.ai/quality/demos/crm-preflight) · [Runnable package](demo/README.md) · [Capability and verification details](CAPABILITIES.md)
+The CRM demo catches a duplicate at record 12,002, shows continue, block and warning, preserves the original bytes, and verifies retry accounting.
+
+[Agent setup](https://mcp.contentsweep.ai/quality/integrate) · [Runnable workflow](https://github.com/founder-sweep/data-quality-gate-examples/tree/main/worker-preflight) · [Recorded output](https://mcp.contentsweep.ai/quality/demos/crm-preflight/expected.json) · [Synthetic demo](https://mcp.contentsweep.ai/quality/demos/crm-preflight)
 <!-- contentsweep-proven-capability:end -->
 
 
