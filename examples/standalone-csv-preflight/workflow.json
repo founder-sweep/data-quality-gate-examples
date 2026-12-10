@@ -1,0 +1,136 @@
+{
+  "name": "Standalone example - stop a late CSV duplicate before a write",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ff15c42a-1b13-4d5e-ab02-000000000001",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const header = 'lead_id,email';\nconst makeRow = id => id + ',lead-' + id + '@example.invalid';\nconst valid = Array.from({length: 12001}, (_, i) => makeRow(String(i + 1).padStart(5, '0')));\nconst cases = [\n  { name: 'clean', csv: [header, ...valid.slice(0, 2)].join('\\n') + '\\n' },\n  { name: 'late duplicate', csv: [header, ...valid, makeRow('00001')].join('\\n') + '\\n' },\n];\n\nreturn cases.map(({ name, csv }) => {\n  // The generated fixture has exactly two unquoted fields and LF line endings.\n  const rows = csv.trimEnd().split('\\n').slice(1);\n  const seen = new Set();\n  let failingRecord = null;\n  for (const [index, row] of rows.entries()) {\n    const [id] = row.split(',');\n    if (seen.has(id) && failingRecord === null) failingRecord = index + 1;\n    seen.add(id);\n  }\n  const allowWrite = failingRecord === null;\n  return { json: {\n    name, verdict: allowWrite ? 'continue' : 'block', allow_write: allowWrite,\n    record_count: rows.length, failing_record: failingRecord,\n    ...(allowWrite ? { checked_csv: csv } : {}),\n  }};\n});"
+      },
+      "id": "ff15c42a-1b13-4d5e-ab02-000000000002",
+      "name": "Build and check fixtures",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fa17d239-7bff-485b-a30f-d34fa75eeeb0",
+              "leftValue": "={{ $json.allow_write }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ff15c42a-1b13-4d5e-ab02-000000000003",
+      "name": "Allow write?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const accepted = $input.all();\nif (accepted.length !== 1 || accepted[0].json.name !== 'clean') {\n  throw new Error('Preflight failed: unexpected input reached the dummy destination');\n}\nreturn accepted.map(({json}) => ({json:{name:json.name, dummy_destination_writes:1, csv:json.checked_csv}}));"
+      },
+      "id": "ff15c42a-1b13-4d5e-ab02-000000000004",
+      "name": "Dummy destination",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const blocked = $input.all();\nif (blocked.length !== 1 || blocked[0].json.failing_record !== 12002 || 'checked_csv' in blocked[0].json) {\n  throw new Error('The late duplicate did not stop before writes');\n}\nreturn blocked.map(({json}) => ({json:{...json, dummy_destination_writes:0}}));"
+      },
+      "id": "ff15c42a-1b13-4d5e-ab02-000000000005",
+      "name": "Review duplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Build and check fixtures",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build and check fixtures": {
+      "main": [
+        [
+          {
+            "node": "Allow write?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allow write?": {
+      "main": [
+        [
+          {
+            "node": "Dummy destination",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "id": "csvPreflightSample01"
+}
