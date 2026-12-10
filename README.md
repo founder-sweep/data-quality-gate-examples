@@ -16,7 +16,7 @@ The CRM demo catches a duplicate at record 12,002, shows continue, block and war
 <!-- agent-current-status:start -->
 ## Current status — November 1, 2026
 
-Hosted Quality engine quality-1.0.0; active MCP Registry descriptor 1.0.1. Five trials once per verified organization, then $20 plus applicable tax for 100 checks. Separate organization key required. Quality's existing n8n submission awaits owner Terms confirmation and creator eligibility; submission and acceptance are separate.
+Hosted Quality engine quality-1.0.0; active MCP Registry descriptor 1.0.1. Five trials once per verified organization, then $20 plus applicable tax for 100 checks. Separate organization key required. The credential-free sample is public. [Status of n8n submission #23140](N8N_SUBMISSION.md)
 
 [Agent setup](https://mcp.contentsweep.ai/quality/integrate) · [Product skill](https://mcp.contentsweep.ai/quality/SKILL.md) · [Task-to-tool reference](https://mcp.contentsweep.ai/quality/agent-assets/TOOL_REFERENCE.md). Skills support Codex and Claude Code and grant no upload, business-meaning approval, spending or destination-write permission. Historical test notes below retain their original scope; synthetic/internal qualification is not paid adoption.
 <!-- agent-current-status:end -->

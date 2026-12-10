@@ -1,14 +1,10 @@
 # Quality creator submission packet
 
-Status: prepared, not submitted. The existing shared creator account and first supplier template remain the first queue item. The owner previously described it as in review; the paired chat's current read-only portal inspection reports creator **Pending** and literal **Finalize submission** for that template. Acceptance/eligibility is not verified. Do not submit overlapping quality templates until the shared queue permits it.
+The existing CRM worker submission is **#23140**. Its public URL returned 404 on December 10, 2026, and the Creator Hub required sign-in for a current review status. The public GitHub worker and credential-free sample are available through the [preflight guide](worker-preflight/). Use the existing submission for marketplace follow-up.
 
 Current primary guidance: [n8n creator help](https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help). Eligibility and review state can change; recheck the signed-in connected Opera portal before submission.
 
-## Published example and creator review
-
-The existing worker submission is **#23140**. The public template URL returned 404 on December 10, 2026. Use the [public worker and sample](worker-preflight/) while the provider review is reconciled. The original preparation packet follows.
-
-## First quality template
+## Historical preparation packet
 
 Title: **Check an entire lead CSV before CRM writes with Data Quality Gate**
 
