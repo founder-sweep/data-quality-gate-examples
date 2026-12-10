@@ -44,6 +44,12 @@ python client.py --resume --authorize-check
 
 The retry file contains no API key but is private; keep it and customer outputs out of version control. `--contract-id` reuses an existing approved contract; `--baseline-id` supplies its reviewed reference. Exit 0 returns the exact checked original; exit 2 stops for constraint/quote review; exit 5 stops for failed/unfinished evaluation. A timeout never authorizes writing. Delete local customer outputs according to your policy.
 
+## Run the credential-free sample
+
+Import the [sample starter](https://mcp.contentsweep.ai/quality/demos/crm-preflight/crm-preflight-sample.n8n.json) in n8n and select **Execute Workflow**. The two calls use bundled public fixtures and send only their case names. The blocked case identifies duplicate record 12,002. The passing case recomputes the SHA-256 of the checked CSV before putting it in the dummy destination node output. The sample uses no account or credits.
+
+For a quick result without n8n, open the [blocked case](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/blocked) and [clean case](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/clean).
+
 ## Reusable n8n sub-workflow for lead CSV preflight
 
 Validate every row against an approved contract and block duplicate lead IDs before a CRM write. Call this from a parent workflow to receive a verdict and failed record references. Only the continue outcome returns checked CSV for the destination.

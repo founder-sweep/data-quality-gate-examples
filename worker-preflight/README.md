@@ -1,8 +1,14 @@
 # Validate a CSV before writing to a CRM
 
-Import [the preflight sub-workflow JSON](https://raw.githubusercontent.com/founder-sweep/data-quality-gate-examples/main/worker-preflight/crm-csv-preflight-worker.n8n.json) into n8n. It calls the existing Quality Gate MCP server over Streamable HTTP and returns a decision to the parent workflow. Configure it once for all import workers in the same n8n project. Use it to check a lead CSV against an approved contract for duplicate lead IDs before writing to your CRM. The parent receives the verdict and the failed record numbers.
+## Run the credential-free sample
 
-[Quality Gate account and API setup](https://mcp.contentsweep.ai/quality/integrate) · [Synthetic duplicate-at-record-12,002 example](https://mcp.contentsweep.ai/quality/demos/crm-preflight)
+Import the [sample starter](https://mcp.contentsweep.ai/quality/demos/crm-preflight/crm-preflight-sample.n8n.json) in n8n and select **Execute Workflow**. The two calls use bundled public fixtures and send only their case names. The blocked case identifies duplicate record 12,002. The passing case recomputes the SHA-256 of the checked CSV before putting it in the dummy destination node output. The sample uses no account or credits.
+
+For a quick result without n8n, open the [blocked case](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/blocked) and [clean case](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/clean).
+
+## Connect the worker to your CRM import
+
+Import [the preflight sub-workflow](crm-csv-preflight-worker.n8n.json) into n8n. It calls the existing Quality Gate MCP server over Streamable HTTP and returns a decision to the parent workflow. Configure it once for all import workers in the same n8n project.
 
 1. Configure **Operator settings** with your approved lead contract ID. Bind the same **Quality organization X-API-Key** Header Auth credential on every MCP Client node and on **Read saved quote**. Set `authorizeEvaluation` to `true` once the operator has authorized the worker to consume Quality credits for that contract. Save and publish the sub-workflow inside your n8n instance so the parent can call it.
 2. Enable the Node.js `crypto` built-in in the n8n Code runner (`NODE_FUNCTION_ALLOW_BUILTIN=crypto` on self-hosted runners). Keep raw CSV out of saved execution history in the parent workflow, too.
@@ -14,6 +20,8 @@ On an uncertain evaluation, call `evaluate` again with the saved quote, key and 
 
 This recipe accepts one flat CSV per call and uses an approved contract without a baseline. The engine accepts up to 10 MiB of original data. The MCP request envelope can reach its transport limit earlier for escape-heavy CSV. The existing HTTP import workflow remains available for binary uploads, baselines, and correction replay.
 
-## Verification on the hosted Quality Gate MCP
+## Public release
 
-An isolated n8n 2.42.5 runner called the hosted MCP with a synthetic lead CSV. Quality Gate checked all 12,002 records, reported a duplicate lead ID at record 12,002, and allowed zero writes to the test CRM. Replaying the same quote and delivery key returned the same job. The clean CSV reached the test CRM byte-for-byte. The warning case also allowed zero writes.
+[GitHub setup guide](https://github.com/founder-sweep/data-quality-gate-examples/tree/main/worker-preflight) · [Download the workflow JSON](https://raw.githubusercontent.com/founder-sweep/data-quality-gate-examples/main/worker-preflight/crm-csv-preflight-worker.n8n.json)
+
+The [hosted release record](https://mcp.contentsweep.ai/quality/demos/crm-preflight/expected.json) verifies the published JSON against the hosted Quality Gate MCP. It records duplicate, warning, clean and same-job retry cases on n8n 2.42.5.

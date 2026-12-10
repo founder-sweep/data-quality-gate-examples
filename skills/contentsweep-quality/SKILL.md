@@ -47,4 +47,6 @@ A blocked result with the offending record, plus a passing result with the check
 
 [Example inputs, setup and recorded output](https://mcp.contentsweep.ai/quality/integrate#workflow-handoff).
 
+[Download the credential-free n8n sample](https://mcp.contentsweep.ai/quality/demos/crm-preflight/crm-preflight-sample.n8n.json) · [Run the blocked sample](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/blocked) · [Run the clean sample](https://mcp.contentsweep.ai/quality/demos/crm-preflight/sample/clean)
+
 <!-- contentsweep-workflow-handoff:end -->

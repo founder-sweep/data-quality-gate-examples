@@ -4,6 +4,10 @@ Status: prepared, not submitted. The existing shared creator account and first s
 
 Current primary guidance: [n8n creator help](https://support.n8n.io/article/becoming-an-n8n-template-creator-and-getting-help). Eligibility and review state can change; recheck the signed-in connected Opera portal before submission.
 
+## Published example and creator review
+
+The existing worker submission is **#23140**. The public template URL returned 404 on December 10, 2026. Use the [public worker and sample](worker-preflight/) while the provider review is reconciled. The original preparation packet follows.
+
 ## First quality template
 
 Title: **Check an entire lead CSV before CRM writes with Data Quality Gate**
